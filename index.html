@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Ann Delicacies - Authentic Kenyan Cuisine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #e67e22;
+            --primary-dark: #d35400;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #e74c3c;
+            --whatsapp: #25D366;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #27ae60;
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp);
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 28px;
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Package Categories */
+        .package-category {
+            margin-bottom: 60px;
+        }
+        
+        .category-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .category-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .package-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .package-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .package-item-img {
+            height: 200px;
+            width: 100%;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .package-item-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .package-item-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .package-item-desc {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+        
+        .package-includes {
+            margin-bottom: 15px;
+        }
+        
+        .package-includes h4 {
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 16px;
+        }
+        
+        .package-includes ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .package-includes li {
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .package-item-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .package-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--light);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: #ddd;
+        }
+        
+        .quantity {
+            margin: 0 12px;
+            font-weight: bold;
+            font-size: 18px;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        /* Calendar Section */
+        .calendar-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-nav {
+            background: var(--light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .calendar-nav:hover {
+            background: #ddd;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px 0;
+            color: var(--dark);
+        }
+        
+        .calendar-day {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .calendar-day:hover {
+            background: var(--light);
+        }
+        
+        .calendar-day.selected {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .calendar-day.other-month {
+            color: #ccc;
+        }
+        
+        .time-slots {
+            margin-top: 30px;
+        }
+        
+        .time-slots h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        
+        .time-slot {
+            padding: 10px;
+            text-align: center;
+            background: var(--light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-slot:hover {
+            background: #ddd;
+        }
+        
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Cart Section */
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            background-color: #ddd;
+            border-radius: 4px;
+            margin-right: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .cart-item-details h4 {
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .cart-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 12px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .calendar-grid {
+                gap: 5px;
+            }
+            
+            .calendar-day {
+                height: 40px;
+                font-size: 14px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+            
+            .package-item-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .quantity-controls {
+                justify-content: center;
+            }
+            
+            .add-to-cart {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .cart-item-info {
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🍛</span>
+                <h1>Miss Ann Delicacies</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#calendar">Book Appointment</a></li>
+                    <li><a href="#cart">Cart <span class="cart-icon">🛒 <span class="cart-count">0</span></span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Authentic Kenyan Cuisine</h2>
+            <p>Experience the rich flavors of Kenya with our traditional dishes made from fresh, locally sourced ingredients.</p>
+            <a href="#packages" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+        <div class="container">
+            <h2 class="section-title">Our Meal Packages</h2>
+            
+            <!-- Singles Category -->
+            <div class="package-category">
+                <h3 class="category-title">Singles Package</h3>
+                <div class="package-grid">
+                    <!-- Package Item 1 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Single Meal Deluxe</h3>
+                            <p class="package-item-desc">Perfect for individuals who want a complete, satisfying meal with variety.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Choice of Ugali, Rice or Mukimo</li>
+                                    <li>Your choice of meat (Beef, Chicken or Fish)</li>
+                                    <li>Fresh vegetables (Sukuma Wiki or Kales)</li>
+                                    <li>Side of salad</li>
+                                    <li>Fruit for dessert</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 850</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package Item 2 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Single Meal Classic</h3>
+                            <p class="package-item-desc">A balanced meal with all the Kenyan favorites at a great value.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali or Rice</li>
+                                    <li>Your choice of meat (Beef or Chicken)</li>
+                                    <li>Fresh vegetables (Sukuma Wiki)</li>
+                                    <li>Beans or Lentils</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 650</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Couples Category -->
+            <div class="package-category">
+                <h3 class="category-title">Couples Package</h3>
+                <div class="package-grid">
+                    <!-- Package Item 3 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Couples Feast</h3>
+                            <p class="package-item-desc">A romantic Kenyan dining experience perfect for two.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali, Rice and Mukimo (choice of two)</li>
+                                    <li>Two different meat options (Beef, Chicken, Fish)</li>
+                                    <li>Two vegetable sides</li>
+                                    <li>Fresh garden salad</li>
+                                    <li>Fruit platter for dessert</li>
+                                    <li>2 Mandazi or Chapati</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 1,800</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package Item 4 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Couples Delight</h3>
+                            <p class="package-item-desc">A satisfying meal for two with all the Kenyan classics.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali and Rice</li>
+                                    <li>Two meat options (Beef and Chicken)</li>
+                                    <li>Two vegetable sides</li>
+                                    <li>Fresh salad</li>
+                                    <li>4 Chapati</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 1,400</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Family Category -->
+            <div class="package-category">
+                <h3 class="category-title">Family Package</h3>
+                <div class="package-grid">
+                    <!-- Package Item 5 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Family Feast (4-5 people)</h3>
+                            <p class="package-item-desc">A complete Kenyan feast perfect for the whole family.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali, Rice and Mukimo</li>
+                                    <li>Three meat options (Beef, Chicken, Fish)</li>
+                                    <li>Three vegetable sides</li>
+                                    <li>Fresh garden salad</li>
+                                    <li>Fruit platter for dessert</li>
+                                    <li>8 Chapati</li>
+                                    <li>4 Samosas</li>
+                                    <li>4 Mandazi</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 3,500</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package Item 6 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Family Classic (4-5 people)</h3>
+                            <p class="package-item-desc">A delicious family meal with all the Kenyan favorites.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali and Rice</li>
+                                    <li>Two meat options (Beef and Chicken)</li>
+                                    <li>Two vegetable sides</li>
+                                    <li>Fresh salad</li>
+                                    <li>6 Chapati</li>
+                                    <li>4 Samosas</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 2,800</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Party Category -->
+            <div class="package-category">
+                <h3 class="category-title">Party & Events Package</h3>
+                <div class="package-grid">
+                    <!-- Package Item 7 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1555507036-ab794f27d2e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Event Platter (10-12 people)</h3>
+                            <p class="package-item-desc">Perfect for gatherings, parties and special occasions.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali, Rice and Mukimo</li>
+                                    <li>Three meat options (Beef, Chicken, Fish)</li>
+                                    <li>Three vegetable sides</li>
+                                    <li>Fresh garden salad</li>
+                                    <li>Fruit platter for dessert</li>
+                                    <li>15 Chapati</li>
+                                    <li>12 Samosas</li>
+                                    <li>12 Mandazi</li>
+                                    <li>Assorted baked goods (Cupcakes, Bread)</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 7,500</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package Item 8 -->
+                    <div class="package-item">
+                        <div class="package-item-img" style="background-image: url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="package-item-content">
+                            <h3 class="package-item-title">Office Lunch (8-10 people)</h3>
+                            <p class="package-item-desc">Perfect for office meetings, team lunches and corporate events.</p>
+                            <div class="package-includes">
+                                <h4>Includes:</h4>
+                                <ul>
+                                    <li>Ugali and Rice</li>
+                                    <li>Two meat options (Beef and Chicken)</li>
+                                    <li>Two vegetable sides</li>
+                                    <li>Fresh salad</li>
+                                    <li>12 Chapati</li>
+                                    <li>10 Samosas</li>
+                                    <li>Assorted baked goods</li>
+                                </ul>
+                            </div>
+                            <div class="package-item-price">KSh 5,800</div>
+                            <div class="package-item-footer">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity">0</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section id="calendar">
+        <div class="container">
+            <h2 class="section-title">Book an Appointment</h2>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav prev">&#8249;</button>
+                    <h3 id="current-month">November 2023</h3>
+                    <button class="calendar-nav next">&#8250;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-days">
+                    <!-- Calendar days will be generated by JavaScript -->
+                </div>
+                <div class="time-slots">
+                    <h3>Available Time Slots</h3>
+                    <div class="time-grid">
+                        <div class="time-slot">09:00 AM</div>
+                        <div class="time-slot">10:00 AM</div>
+                        <div class="time-slot">11:00 AM</div>
+                        <div class="time-slot">12:00 PM</div>
+                        <div class="time-slot">01:00 PM</div>
+                        <div class="time-slot">02:00 PM</div>
+                        <div class="time-slot">03:00 PM</div>
+                        <div class="time-slot">04:00 PM</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-whatsapp" id="book-appointment">
+                        <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart">
+        <div class="container">
+            <h2 class="section-title">Your Order</h2>
+            <div class="cart-items" id="cart-items-container">
+                <!-- Cart items will be populated by JavaScript -->
+                <p id="empty-cart-message">Your cart is empty. Add some delicious Kenyan packages!</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">KSh 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee:</span>
+                    <span id="delivery-fee">KSh 200</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total:</span>
+                    <span id="total">KSh 200</span>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-whatsapp" id="checkout">
+                        <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254782660129?text=Hello%20Miss%20Ann%20Delicacies!%20I%20would%20like%20to%20place%20an%20order." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Miss Ann Delicacies</h3>
+                    <p>Bringing authentic Kenyan flavors to your table since 2010. We pride ourselves on using traditional recipes and fresh, local ingredients.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#calendar">Book Appointment</a></li>
+                        <li><a href="#cart">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone"></i> +254 782 660 129</li>
+                        <li><i class="fas fa-envelope"></i> info@missanndelicacies.co.ke</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 8AM - 10PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Miss Ann Delicacies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // WhatsApp integration and other functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+            
+            // Cart data
+            let cart = [];
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const cartCount = document.querySelector('.cart-count');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalElement = document.getElementById('total');
+            const deliveryFee = 200;
+            
+            // Calendar functionality
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            function generateCalendar(month, year) {
+                const calendarDays = document.getElementById('calendar-days');
+                const currentMonthElement = document.getElementById('current-month');
+                
+                // Update current month display
+                currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+                
+                // Clear previous calendar
+                calendarDays.innerHTML = '';
+                
+                // Add day headers
+                const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                dayNames.forEach(day => {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day-header';
+                    dayElement.textContent = day;
+                    calendarDays.appendChild(dayElement);
+                });
+                
+                // Get first day of month
+                const firstDay = new Date(year, month, 1).getDay();
+                
+                // Get days in month
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                // Add empty cells for days before the first day of the month
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'calendar-day other-month';
+                    calendarDays.appendChild(emptyDay);
+                }
+                
+                // Add days of the month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day';
+                    dayElement.textContent = day;
+                    
+                    // Highlight today
+                    if (day === currentDate.getDate() && month === currentDate.getMonth() && year === currentDate.getFullYear()) {
+                        dayElement.classList.add('selected');
+                    }
+                    
+                    dayElement.addEventListener('click', function() {
+                        // Remove selected class from all days
+                        document.querySelectorAll('.calendar-day').forEach(d => {
+                            d.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked day
+                        this.classList.add('selected');
+                    });
+                    
+                    calendarDays.appendChild(dayElement);
+                }
+            }
+            
+            // Initialize calendar
+            generateCalendar(currentMonth, currentYear);
+            
+            // Calendar navigation
+            document.querySelector('.calendar-nav.prev').addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            document.querySelector('.calendar-nav.next').addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            // Time slot selection
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    // Remove selected class from all time slots
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked time slot
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Book appointment via WhatsApp
+            document.getElementById('book-appointment').addEventListener('click', function() {
+                const selectedDay = document.querySelector('.calendar-day.selected');
+                const selectedTime = document.querySelector('.time-slot.selected');
+                
+                if (!selectedDay || !selectedTime) {
+                    alert('Please select both a date and time for your appointment.');
+                    return;
+                }
+                
+                const day = selectedDay.textContent;
+                const month = monthNames[currentMonth];
+                const time = selectedTime.textContent;
+                
+                // Create WhatsApp message
+                const message = `Hello Miss Ann Delicacies! I would like to book an appointment for ${day} ${month} at ${time}.`;
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/254782660129?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            // Package quantity controls
+            document.querySelectorAll('.quantity-controls').forEach(control => {
+                const minusBtn = control.querySelector('.minus');
+                const plusBtn = control.querySelector('.plus');
+                const quantitySpan = control.querySelector('.quantity');
+                
+                minusBtn.addEventListener('click', function() {
+                    let quantity = parseInt(quantitySpan.textContent);
+                    if (quantity > 0) {
+                        quantity--;
+                        quantitySpan.textContent = quantity;
+                    }
+                });
+                
+                plusBtn.addEventListener('click', function() {
+                    let quantity = parseInt(quantitySpan.textContent);
+                    quantity++;
+                    quantitySpan.textContent = quantity;
+                });
+            });
+            
+            // Add to cart functionality
+            document.querySelectorAll('.add-to-cart').forEach((button, index) => {
+                button.addEventListener('click', function() {
+                    const packageItem = this.closest('.package-item');
+                    const title = packageItem.querySelector('.package-item-title').textContent;
+                    const priceText = packageItem.querySelector('.package-item-price').textContent;
+                    const price = parseInt(priceText.replace('KSh ', '').replace(',', ''));
+                    const quantity = parseInt(packageItem.querySelector('.quantity').textContent);
+                    
+                    if (quantity === 0) {
+                        alert('Please select at least 1 package.');
+                        return;
+                    }
+                    
+                    // Add to cart
+                    const existingItemIndex = cart.findIndex(item => item.name === title);
+                    
+                    if (existingItemIndex !== -1) {
+                        cart[existingItemIndex].quantity += quantity;
+                    } else {
+                        cart.push({
+                            name: title,
+                            price: price,
+                            quantity: quantity
+                        });
+                    }
+                    
+                    // Update cart display
+                    updateCartDisplay();
+                    
+                    // Reset quantity
+                    packageItem.querySelector('.quantity').textContent = '0';
+                    
+                    // Show confirmation
+                    showNotification(`${quantity} ${title} added to cart!`);
+                });
+            });
+            
+            // Update cart display
+            function updateCartDisplay() {
+                // Update cart count
+                let totalItems = 0;
+                cart.forEach(item => {
+                    totalItems += item.quantity;
+                });
+                cartCount.textContent = totalItems;
+                
+                // Update cart items
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.appendChild(emptyCartMessage);
+                    emptyCartMessage.style.display = 'block';
+                } else {
+                    emptyCartMessage.style.display = 'none';
+                    
+                    cart.forEach((item, index) => {
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'cart-item';
+                        
+                        cartItem.innerHTML = `
+                            <div class="cart-item-info">
+                                <div class="cart-item-img"></div>
+                                <div class="cart-item-details">
+                                    <h4>${item.name}</h4>
+                                    <div class="cart-item-price">KSh ${item.price} x ${item.quantity}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <button class="btn remove-item" data-index="${index}">Remove</button>
+                            </div>
+                        `;
+                        
+                        cartItemsContainer.appendChild(cartItem);
+                    });
+                    
+                    // Add event listeners to remove buttons
+                    document.querySelectorAll('.remove-item').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const index = parseInt(this.getAttribute('data-index'));
+                            const removedItem = cart[index].name;
+                            cart.splice(index, 1);
+                            updateCartDisplay();
+                            showNotification(`${removedItem} removed from cart`);
+                        });
+                    });
+                }
+                
+                // Update totals
+                updateTotals();
+            }
+            
+            // Update cart totals
+            function updateTotals() {
+                let subtotal = 0;
+                cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                });
+                
+                subtotalElement.textContent = `KSh ${subtotal}`;
+                totalElement.textContent = `KSh ${subtotal + deliveryFee}`;
+            }
+            
+            // Checkout via WhatsApp
+            document.getElementById('checkout').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Your cart is empty. Please add some packages before checking out.');
+                    return;
+                }
+                
+                // Create order summary
+                let orderSummary = "Hello Miss Ann Delicacies! I would like to place the following order:\n\n";
+                
+                cart.forEach(item => {
+                    orderSummary += `${item.name} - KSh ${item.price} x ${item.quantity} = KSh ${item.price * item.quantity}\n`;
+                });
+                
+                orderSummary += `\nSubtotal: KSh ${subtotalElement.textContent.replace('KSh ', '')}`;
+                orderSummary += `\nDelivery Fee: KSh ${deliveryFee}`;
+                orderSummary += `\nTotal: KSh ${totalElement.textContent.replace('KSh ', '')}`;
+                orderSummary += `\n\nPlease deliver to my address.`;
+                
+                const encodedMessage = encodeURIComponent(orderSummary);
+                const whatsappUrl = `https://wa.me/254782660129?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            // Show notification
+            function showNotification(message) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--primary);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 5px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    transition: all 0.3s ease;
+                    max-width: 300px;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Initialize cart display
+            updateCartDisplay();
+        });
+    </script>
+</body>
+</html>
